@@ -1,20 +1,15 @@
-/* 1. إعادة ضبط عامة لجميع عناصر الصفحة */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* تنسيق صفحة قائمة الشاليهات فقط */
 
-/* 2. تنسيق جسم الصفحة الأساسي */
 body {
     background-color: #f8fafc;
     color: #1e293b;
     font-family: sans-serif;
 }
 
-/* 3. تنسيق قسم الـ Hero العلوي */
-.hero-section {
+/* الجزء العلوي والفيديو */
+.details-hero {
     position: relative;
+    isolation: isolate;
     width: 100%;
     height: 60vh;
     min-height: 450px;
@@ -22,291 +17,145 @@ body {
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
-    color: #ffffff;
+    color: #fff;
 }
 
-/* 4. طبقة التعتيم فوق الفيديو */
-.hero-section::after {
-    content: '';
+.details-hero .hero-video {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-    background-color: #0f172a;
-    opacity: 0.45;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* طبقة التعتيم الموجودة بالفعل في HTML */
+.details-hero .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
     z-index: -1;
 }
 
-/* 5. تنسيق فيديو الخلفية */
-#bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    z-index: -2;
-    transform: translate(-50%, -50%);
-    object-fit: cover;
-}
-
-/* 6. تنسيق شريط الملاحة Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 4rem;
-    z-index: 10;
-}
-
-/* 7. تنسيق الشعار والأيقونة المحلية */
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1.3rem;
-    font-weight: 700;
-}
-
-.logo-icon {
-    width: 28px;
-    height: 28px;
-    object-fit: contain;
-    filter: brightness(0) invert(1); /* لتحويل لون الأيقونة إلى الأبيض لتناسب الخلفية الداكنة */
-}
-
-/* 8. تنسيق روابط القائمة */
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 2rem;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #ffffff;
-    border-bottom: 2px solid #ffffff;
-    padding-bottom: 4px;
-}
-
-/* 9. تنسيق أزرار الـ Navbar */
-.nav-buttons {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.btn-login {
-    text-decoration: none;
-    color: #ffffff;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.5rem 1rem;
-}
-
-.btn-register {
-    text-decoration: none;
-    background-color: #ffffff;
-    color: #0f172a;
-    padding: 0.6rem 1.4rem;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: background-color 0.3s, transform 0.2s;
-}
-
-.btn-register:hover {
-    background-color: #f1f5f9;
-    transform: translateY(-1px);
-}
-
-/* 10. تنسيق المحتوى النصي للـ Hero */
-.hero-content {
+/* محتوى العنوان */
+.details-hero .hero-content {
+    position: relative;
+    z-index: 1;
+    margin: 0 1rem 5rem;
     text-align: center;
-    margin-bottom: 5rem;
-    z-index: 2;
 }
 
 .hero-content h1 {
-    font-size: 3.2rem;
+    margin-bottom: 0.8rem;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
     font-weight: 700;
     letter-spacing: -1px;
-    margin-bottom: 0.8rem;
 }
 
 .hero-content p {
-    font-size: 1.1rem;
     color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
 }
 
-/* 11. الحاوية الرئيسية وتداخل الكروت مع الفيديو */
+/* مكان الكروت */
 .container {
+    position: relative;
+    z-index: 2;
     max-width: 1200px;
     margin: -3rem auto 4rem;
     padding: 0 1.5rem;
-    position: relative;
-    z-index: 5;
 }
 
-/* 12. شبكة الكبائن Grid */
 .cabins-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 1.8rem;
 }
 
-/* 13. تنسيق كارت الكبينة */
+/* كارت الشاليه */
 .cabin-card {
-    background-color: #ffffff;
-    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .cabin-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.12);
 }
 
-/* 14. صورة الكارت */
+/* صورة الكارت */
 .cabin-image {
+    display: block;
     width: 100%;
     height: 220px;
     object-fit: cover;
 }
 
-/* 15. صندوق معلومات الكبينة تحت الصورة */
+/* معلومات الشاليه */
 .cabin-info {
-    padding: 1.2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
 }
 
 .cabin-details h3 {
+    margin-bottom: 0.3rem;
+    color: #1e293b;
     font-size: 1.1rem;
     font-weight: 700;
-    color: #1e293b;
-    margin-bottom: 0.3rem;
 }
 
 .cabin-details p {
-    font-size: 0.85rem;
     color: #64748b;
+    font-size: 0.85rem;
 }
 
-/* زر عرض التفاصيل */
+/* زر تفاصيل الشاليه */
 .view-details {
-    text-decoration: none;
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    border-radius: 50px;
     background-color: #f1f5f9;
     color: #0f172a;
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: background-color 0.3s;
+    text-decoration: none;
     white-space: nowrap;
+    transition: background-color 0.3s ease;
 }
 
 .view-details:hover {
     background-color: #e2e8f0;
 }
 
-/* 16. تنسيق تذييل الصفحة Footer */
-/* تنسيق الفوتر الجديد بالكامل */
-.footer {
-    background-color: #121816; /* لون الخلفية الداكن المطابق للصورة */
-    color: #e2e8f0;
-    padding: 4rem 2rem 2rem;
-    margin-top: 5rem;
-}
+/* ترتيب الكروت على الشاشات الصغيرة */
+@media (max-width: 600px) {
+    .details-hero {
+        height: 55vh;
+        min-height: 390px;
+    }
 
-/* حاوية الأعمدة الثلاثة */
-.footer-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    gap: 3rem;
-    flex-wrap: wrap;
-}
+    .details-hero .hero-content {
+        margin-bottom: 3rem;
+    }
 
-/* تنسيق العمود العام */
-.footer-col {
-    flex: 1;
-    min-width: 230px;
-}
+    .container {
+        margin-top: -2rem;
+        padding: 0 1rem;
+    }
 
-/* العمود الأول: اللوجو والوصف */
-.footer-logo {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 1rem;
-}
+    .cabins-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
 
-.footer-desc {
-    color: #94a3b8;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    max-width: 320px;
-}
-
-/* العناوين الفرعية للأعمدة */
-.footer-col h4 {
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin-bottom: 1.2rem;
-}
-
-/* قائمة الروابط السريعة */
-.footer-links {
-    list-style: none;
-    padding: 0;
-}
-
-.footer-links li {
-    margin-bottom: 0.8rem;
-}
-
-.footer-links a {
-    color: #94a3b8;
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: color 0.3s;
-}
-
-.footer-links a:hover {
-    color: #ffffff;
-}
-
-/* معلومات التواصل */
-.footer-col p {
-    color: #94a3b8;
-    font-size: 0.95rem;
-    margin-bottom: 0.8rem;
-}
-
-/* الجزء السفلي والخط الفاصل */
-.footer-bottom {
-    max-width: 1100px;
-    margin: 3rem auto 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.1); /* الخط الفاصل الخفيف */
-    text-align: center;
-}
-
-.footer-bottom p {
-    color: #94a3b8;
-    font-size: 0.85rem;
+    .cabin-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
