@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/chalet-details.css" />
 </head>
 
- <body data-page="chalet-details.html">
+ <body data-page="chalet-details">
   <header class="hero details-hero">
     <video class="hero-video" autoplay muted loop playsinline>
       <source src="images/turtleVideo.mp4" type="video/mp4" />
@@ -21,8 +21,8 @@
 
     <div class="hero-content">
       <p class="hero-small-title">AZURE COAST</p>
-      <h1>Sunset Chalet</h1>
-      <p class="hero-description">North Coast · 5 Guests · $180 / Night</p>
+      <h1 id="chalet-name">Sunset Chalet</h1>
+      <p class="hero-description" id="chalet-summary">North Coast · 5 Guests · $180 / Night</p>
       <div class="hero-buttons">
         <a href="booking.html" class="primary-button">Book Now →</a>
       </div>
@@ -33,6 +33,7 @@
     <section class="details-section">
       <img
         class="details-image"
+         id="chalet-image"
         src="images/Sunset Chalet.jpg"
         alt="Sunset Chalet"
       />
@@ -40,16 +41,16 @@
       <div class="details-info">
         <p class="section-label">YOUR COASTAL GETAWAY</p>
         <h2>About this chalet</h2>
-        <p>
+        <p id="chalet-description">
           Enjoy a relaxing stay at Sunset Chalet on the North Coast.
           It is a lovely place to unwind with family and friends.
         </p>
 
-        <div class="details-facts">
-          <p><strong>Guests</strong><br />5 guests</p>
-          <p><strong>Location</strong><br />North Coast, Egypt</p>
-          <p><strong>Price</strong><br />$180 / night</p>
-        </div>
+       <div class="details-facts">
+       <p><strong>Guests</strong><br /><span id="chalet-guests">5 guests</span></p>
+       <p><strong>Location</strong><br /><span id="chalet-location">North Coast, Egypt</span></p>
+        <p><strong>Price</strong><br /><span id="chalet-price">$180 / night</span></p>
+      </div>
 
         <a href="booking.html" class="outline-button">Book Your Stay</a>
       </div>
@@ -59,7 +60,8 @@
      <!-- ================= FOOTER ================= -->
 
        <div id="footer"></div>
+      <script src="js/main.js"></script>
+      <script src="js/chalet-details.js"></script>
 
-  <script src="js/main.js"></script>
 </body>
 </html>

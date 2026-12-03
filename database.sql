@@ -1,0 +1,9 @@
+CREATE TABLE chalets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  guests INT NOT NULL,
+  location VARCHAR(150) NOT NULL,
+  price_per_night DECIMAL(10,2) NOT NULL,
+  image VARCHAR(255) NOT NULL,
+  description TEXT NOT NULL
+);
