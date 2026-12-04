@@ -1,30 +1,30 @@
 
  const chalets = {
   "1": {
-    name: "Ocean Breeze Cabin",
+    name: "Ocean Breeze Chalet",
     guests: "2 Guests",
     price: "$120 / Night",
     location: "North Coast, Egypt",
    image: "images/Ocean Breeze Chalet.jpg",
-    description: "Enjoy a peaceful stay near the sea in this cozy cabin."
+    description: "Enjoy a peaceful stay near the sea in this cozy chalet."
   },
        
   "2": {
-    name: "Sunset Cabin",
+    name: "Sunset Chalet",
     guests: "5 Guests",
     price: "$180 / Night",
     location: "North Coast, Egypt",
     image: "images/Sunset Chalet.jpg",
-    description: "A comfortable cabin with a relaxing view and space for the whole family."
+    description: "A comfortable chalet with a relaxing view and space for the whole family."
   },
 
   "3": {
-    name: "Palm View Cabin",
+    name: "Palm View Chalet",
     guests: "3 Guests",
     price: "$150 / Night",
     location: "North Coast, Egypt",
     image: "images/Palm View Chalet.jpg",
-    description: "Relax in a modern cabin surrounded by greenery."
+    description: "Relax in a modern chalet surrounded by greenery."
   }
 };
 
