@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Azure Coast | My Bookings</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/my-bookings.css" />
+  </head>
+
+  <body data-page="my-bookings">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <!-- Background Video -->
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="images/turtleVideo.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Overlay -->
+      <div class="hero-overlay"></div>
+
+      <!-- Navbar -->
+      <div id="navbar"></div>
+
+      <!-- Hero Content -->
+      <div class="hero-content">
+        <p class="hero-small-title">YOUR COASTAL JOURNEY</p>
+
+        <h1>MY BOOKINGS</h1>
+
+        <p class="hero-description">
+          Manage your reservations and keep track of your upcoming coastal
+          getaways.
+        </p>
+      </div>
+    </section>
+
+    <!-- MY BOOKINGS SECTION -->
+    <main>
+      <section class="chalets-section">
+        <div class="section-heading">
+          <p class="section-label">YOUR RESERVATIONS</p>
+
+          <h2>My Bookings</h2>
+
+          <p>Here you can view and manage your bookings.</p>
+        </div>
+
+        <!-- BOOKING STATISTICS -->
+        <div class="booking-stats">
+          <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <p id="total-bookings">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Upcoming Stays</h3>
+            <p id="upcoming-stays">0</p>
+          </div>
+
+          <div class="stat-card">
+            <h3>Completed Stays</h3>
+            <p id="completed-stays">0</p>
+          </div>
+        </div>
+
+        <!-- BOOKINGS CONTAINER -->
+        <div class="chalets-container" id="bookings-list"></div>
+
+        <!-- EMPTY STATE -->
+        <p id="bookings-empty" class="bookings-empty" hidden>
+          You don't have any bookings yet.
+        </p>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/main.js"></script>
+    <script src="js/my-bookings.js"></script>
+  </body>
+</html>
