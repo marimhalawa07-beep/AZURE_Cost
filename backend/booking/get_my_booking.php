@@ -8,7 +8,7 @@ header("Content-Type: application/json");
 $host = "localhost";
 $user = "root";
 $password = "";
-$database = "the-wild-oasis";
+$database = "the-wild-oasis";  // افتكر غير الاسم بعد اما نخلص كل حاجه خالص
 
 $conn = mysqli_connect($host, $user, $password, $database);
 
