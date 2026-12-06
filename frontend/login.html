@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure Coast | Log in</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+
+  <body>
+    <main class="hero auth-hero">
+      <!-- Same background video and overlay as the home page (js/auth.js loads it after the page is ready) -->
+      <video class="hero-video" data-src="images/turtleVideo.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <section class="auth-card">
+          <a href="index.html" class="logo">Azure <span>Coast</span></a>
+          <h1>Welcome back</h1>
+          <p class="auth-sub">Log in to book your stay.</p>
+          <div id="msg" class="msg" role="alert"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="pw">
+                <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" />
+                <button type="button" class="eye" data-eye aria-label="Show or hide password">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" class="auth-submit" disabled>Log in</button>
+          </form>
+
+          <p class="auth-switch">New to Azure Coast? <a href="register.html">Create an account</a></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

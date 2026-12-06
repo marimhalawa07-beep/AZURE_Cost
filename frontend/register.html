@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure Coast | Sign up</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+
+  <body>
+    <main class="hero auth-hero">
+      <!-- Same background video and overlay as the home page (js/auth.js loads it after the page is ready) -->
+      <video class="hero-video" data-src="images/turtleVideo.mp4" autoplay muted loop playsinline></video>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <section class="auth-card">
+          <a href="index.html" class="logo">Azure <span>Coast</span></a>
+          <h1>Create your account</h1>
+          <p class="auth-sub">Join Azure Coast and book your stay.</p>
+          <div id="msg" class="msg" role="alert"></div>
+
+          <form id="registerForm" novalidate>
+            <div class="field">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" />
+            </div>
+
+            <div class="field">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" name="phone" placeholder="01012345678" autocomplete="tel" />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="pw">
+                <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password" />
+                <button type="button" class="eye" data-eye aria-label="Show or hide password">Show</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="confirm_password">Confirm password</label>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" autocomplete="new-password" />
+            </div>
+
+            <button type="submit" class="auth-submit" disabled>Create account</button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </section>
+      </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>
