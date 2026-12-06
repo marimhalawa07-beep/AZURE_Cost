@@ -1,27 +1,5 @@
 <?php
-/* Azure Coast - shared backend config (DB connection, session, JSON helpers)
-   Every endpoint starts with: require_once __DIR__ . '/../config/db.php';
 
-   Run this SQL once (phpMyAdmin on XAMPP, or `sudo mysql` on Linux):
-
-   CREATE DATABASE IF NOT EXISTS azure_coast CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   USE azure_coast;
-   CREATE TABLE IF NOT EXISTS users (
-     id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-     name          VARCHAR(100) NOT NULL,
-     email         VARCHAR(150) NOT NULL UNIQUE,
-     phone         VARCHAR(20)  NOT NULL,
-     password_hash VARCHAR(255) NOT NULL,
-     role          ENUM('user','admin') NOT NULL DEFAULT 'user',
-     created_at    TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-   );
-*/
-
-/* ---------- Configuration ----------
-   Defaults = XAMPP (user root, no password), so teammates need no setup.
-   On a real server create backend/config/db.local.php and keep it OUT of git:
-       <?php define('DB_USER', 'azure_user'); define('DB_PASS', 'your-password');
-*/
 @include __DIR__ . '/db.local.php';
 defined('DB_HOST') || define('DB_HOST', 'localhost');
 defined('DB_NAME') || define('DB_NAME', 'azure_coast_db');
