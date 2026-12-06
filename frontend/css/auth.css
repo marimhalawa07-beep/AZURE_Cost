@@ -1,0 +1,172 @@
+/* Login + Register pages. Loaded after style.css: reuses its .hero, .hero-video,
+   .hero-overlay, .logo and the brand colors (#243d36, #45665b, #739287, #fcfbfa). */
+
+.auth-hero {
+  height: auto;
+  min-height: 100vh;
+  background-color: #243d36; /* visible while the video loads */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px;
+  background: rgba(252, 251, 250, 0.94);
+  color: #333;
+  text-align: left;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card .logo {
+  color: #243d36;
+  font-size: 22px;
+}
+
+.auth-hero .auth-card h1 {
+  max-width: none;
+  margin: 18px 0 6px;
+  color: #243d36;
+  font-size: 28px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.auth-sub {
+  margin-bottom: 24px;
+  color: #6b7a74;
+  font-size: 14px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.auth-card label {
+  display: block;
+  margin-bottom: 6px;
+  color: #243d36;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #c9d3cf;
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #45665b;
+  box-shadow: 0 0 0 3px rgba(69, 102, 91, 0.35);
+}
+
+.pw {
+  position: relative;
+}
+
+.pw input {
+  padding-right: 64px;
+}
+
+.eye {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: #45665b;
+  font: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.msg {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.msg.err {
+  display: block;
+  background: #fde8e8;
+  color: #b42318;
+}
+
+.msg.ok {
+  display: block;
+  background: #e3f1ea;
+  color: #1f5a3e;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px;
+  background: #243d36;
+  color: white;
+  border: 0;
+  border-radius: 30px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-submit:hover {
+  background: #45665b;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-card button:focus-visible,
+.auth-card a:focus-visible {
+  outline: 3px solid #739287;
+  outline-offset: 2px;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  color: #6b7a74;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-switch a {
+  color: #45665b;
+  font-weight: bold;
+}
+
+.auth-switch a:hover {
+  color: #243d36;
+}
+
+@media (max-width: 650px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-hero .hero-video {
+    display: none;
+  }
+
+  .auth-submit {
+    transition: none;
+  }
+}
